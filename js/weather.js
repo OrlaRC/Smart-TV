@@ -7,7 +7,7 @@ const VIDEO_MAP = {
   Clouds: { video: '/assets/videos/cloudy.mp4', poster: '/assets/posters/cloudy.jpg' },
   Rain: { video: '/assets/videos/rain.mp4', poster: '/assets/posters/rain.jpg' },
   Drizzle: { video: '/assets/videos/rain.mp4', poster: '/assets/posters/rain.jpg' },
-  Thunderstorm: { video: '/assets/videos/thunder.mp4', poster: '/assets/posters/thunder.jpg' },
+  Thunderstorm: { video: '/assets/videos/rain.mp4', poster: '/assets/posters/rain.jpg' },
   Snow: { video: '/assets/videos/cloudy.mp4', poster: '/assets/posters/cloudy.jpg' },
 };
 

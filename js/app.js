@@ -61,5 +61,4 @@ if ('serviceWorker' in navigator) {
 }
 
 init();
-
 setInterval(init, 10 * 60 * 1000);

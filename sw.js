@@ -1,5 +1,5 @@
-const CACHE_STATIC = 'clima-tv-static-v1';
-const CACHE_DYNAMIC = 'clima-tv-dynamic-v1';
+const CACHE_STATIC = 'clima-tv-static-v4';
+const CACHE_DYNAMIC = 'clima-tv-dynamic-v4';
 
 const STATIC_ASSETS = [
   '/',
@@ -15,7 +15,6 @@ const STATIC_ASSETS = [
   '/assets/posters/clear.jpg',
   '/assets/posters/cloudy.jpg',
   '/assets/posters/rain.jpg',
-  '/assets/posters/thunder.jpg',
 ];
 
 self.addEventListener('install', e => {
@@ -59,10 +58,16 @@ async function cacheFirst(request) {
   const cached = await caches.match(request);
   if (cached) return cached;
 
-  const response = await fetch(request);
-  const cache = await caches.open(CACHE_DYNAMIC);
-  cache.put(request, response.clone());
-  return response;
+  try {
+    const response = await fetch(request);
+    if (response.status === 200) {
+      const cache = await caches.open(CACHE_DYNAMIC);
+      cache.put(request, response.clone());
+    }
+    return response;
+  } catch {
+    return new Response('', { status: 408 });
+  }
 }
 
 async function networkFirst(request) {
